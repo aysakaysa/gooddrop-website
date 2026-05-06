@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GoodDrop — Needs, met. By neighbors a few streets away.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F8F4ED;
+    --bg2: #F0E9DB;
+    --ink: #2A1E16;
+    --ink2: #4D3A2C;
+    --muted: #8A7867;
+    --rule: rgba(42, 30, 22, 0.14);
+    --rule-strong: rgba(42, 30, 22, 0.28);
+    --accent: #C4623A;
+    --accent-deep: #A14E2C;
+    --accent-soft: rgba(196, 98, 58, 0.10);
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Jost", -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --gutter: clamp(24px, 5vw, 96px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: inherit; text-decoration: none; cursor: pointer; }
+
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Type */
+  .display {
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 0.94;
+    letter-spacing: -0.018em;
+    margin: 0;
+  }
+  .it { font-style: italic; font-weight: 300; color: var(--accent); }
+  .eyebrow {
+    font-family: var(--mono); font-weight: 400; font-size: 11px;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted);
+  }
+  .lead {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(20px, 1.55vw, 24px); line-height: 1.45;
+    color: var(--ink2); max-width: 50ch; text-wrap: pretty; margin: 32px 0 0 0;
+  }
+  .body { color: var(--ink2); font-weight: 300; font-size: 14.5px; line-height: 1.6; margin: 0; }
+
+  /* Layout */
+  .wrap { padding-left: var(--gutter); padding-right: var(--gutter); position: relative; }
+
+  /* Nav */
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding: 22px var(--gutter);
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(248, 244, 237, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 400ms ease;
+  }
+  nav.top.scrolled { border-bottom-color: var(--rule); }
+  .brand {
+    font-family: var(--serif); font-size: 24px; font-weight: 400;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .brand .dot {
+    width: 8px; height: 8px; background: var(--accent); display: inline-block;
+  }
+  .nav-links {
+    display: flex; gap: 36px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink2);
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    background: var(--ink); color: var(--bg);
+    border: 0; padding: 12px 20px; border-radius: 999px;
+    cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--accent); }
+  @media (max-width: 760px) { .nav-links { display: none; } }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    padding-top: 18vh; padding-bottom: 12vh;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 7vw; align-items: center;
+    position: relative;
+  }
+  @media (max-width: 980px) { .hero { grid-template-columns: 1fr; padding-top: 22vh; gap: 80px; } }
+
+  .hero-meta { display: flex; align-items: center; gap: 20px; margin-bottom: 56px; }
+  .stripe { width: 56px; height: 1px; background: var(--accent); }
+
+  h1.display { font-size: clamp(56px, 9vw, 132px); }
+  h1.display .row { display: block; overflow: hidden; }
+  h1.display .row > span {
+    display: inline-block;
+    transform: translateY(110%); opacity: 0;
+    animation: rise 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  h1.display .row:nth-child(1) > span { animation-delay: 100ms; }
+  h1.display .row:nth-child(2) > span { animation-delay: 240ms; }
+  h1.display .row:nth-child(3) > span { animation-delay: 380ms; }
+  @keyframes rise { to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .hero-sub { margin-top: 56px; max-width: 44ch; opacity: 0; animation: fadeIn 900ms ease 700ms forwards; }
+
+  .waitlist { margin-top: 48px; max-width: 480px; opacity: 0; animation: fadeIn 900ms ease 900ms forwards; }
+  .waitlist-row {
+    display: flex; align-items: stretch;
+    border-bottom: 1px solid var(--rule-strong);
+    transition: border-color 240ms;
+  }
+  .waitlist-row:focus-within { border-bottom-color: var(--accent); }
+  .waitlist input {
+    flex: 1; background: transparent; border: 0; outline: 0;
+    color: var(--ink); font-family: var(--sans); font-weight: 300;
+    font-size: 17px; padding: 16px 0;
+  }
+  .waitlist input::placeholder { color: var(--muted); }
+  .waitlist button {
+    background: transparent; border: 0; cursor: pointer;
+    color: var(--ink); font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 12px; padding: 0 4px 0 24px;
+    transition: color 200ms, transform 200ms;
+  }
+  .waitlist button:hover { color: var(--accent); transform: translateX(3px); }
+  .arrow { width: 22px; height: 1px; background: currentColor; position: relative; }
+  .arrow::after {
+    content: ""; position: absolute; right: 0; top: -3px;
+    width: 6px; height: 6px;
+    border-top: 1px solid currentColor; border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .micro {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 14px;
+  }
+  .micro a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 0.5px; }
+
+  .partners {
+    margin-top: 88px;
+    display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    font-family: var(--serif); font-size: 18px; color: var(--ink2);
+    font-style: italic;
+    opacity: 0; animation: fadeIn 900ms ease 1100ms forwards;
+  }
+  .partner-label {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-style: normal;
+  }
+
+  /* Phone */
+  .phone-stage {
+    display: flex; justify-content: center; align-items: center;
+    will-change: transform;
+  }
+  .phone {
+    width: clamp(300px, 30vw, 380px);
+    aspect-ratio: 9 / 19.5;
+    background: linear-gradient(155deg, #1a1815, #0d0c0a);
+    border-radius: 44px; padding: 8px; position: relative;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.08),
+      0 60px 90px -30px rgba(80, 50, 30, 0.28),
+      0 24px 50px -16px rgba(80, 50, 30, 0.18);
+  }
+  .phone-screen {
+    background: var(--bg);
+    border-radius: 36px; overflow: hidden;
+    height: 100%; position: relative; display: flex; flex-direction: column;
+  }
+  .phone-notch {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    width: 96px; height: 26px; background: #050504; border-radius: 16px; z-index: 4;
+  }
+  .status-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px 6px; font-family: var(--sans); font-size: 12px;
+    font-weight: 500; color: var(--ink);
+  }
+  .status-icons { display: inline-flex; gap: 4px; align-items: flex-end; }
+  .status-icons .bar { width: 3px; background: var(--ink); border-radius: 1px; }
+  .b1 { height: 4px; } .b2 { height: 6px; } .b3 { height: 8px; } .b4 { height: 10px; }
+  .batt {
+    width: 22px; height: 11px; border: 1px solid var(--ink);
+    border-radius: 3px; padding: 1px; margin-left: 6px; position: relative;
+  }
+  .batt::after {
+    content: ""; position: absolute; right: -3px; top: 3px;
+    width: 2px; height: 5px; background: var(--ink); border-radius: 0 1px 1px 0;
+  }
+  .batt-fill { width: 70%; height: 100%; background: var(--ink); border-radius: 1px; }
+
+  .app-hdr {
+    padding: 28px 24px 14px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .app-hdr h3 {
+    font-family: var(--serif); font-weight: 400; font-size: 22px;
+    margin: 0; color: var(--ink); line-height: 1.1;
+  }
+  .app-hdr .sub {
+    font-family: var(--mono); font-size: 9px;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 6px;
+  }
+  .hdr-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center; color: var(--ink);
+  }
+  .filter-chips { display: flex; gap: 6px; padding: 0 24px 14px; overflow: hidden; }
+  .chip {
+    font-family: var(--mono); font-size: 9px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 6px 10px; border: 1px solid var(--rule);
+    border-radius: 40px; color: var(--muted); white-space: nowrap;
+  }
+  .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .map { position: relative; flex: 1; overflow: hidden; }
+  .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin-callout {
+    position: absolute; left: 18px; top: 16px;
+    background: var(--bg); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 10px 12px;
+    box-shadow: 0 8px 18px -10px rgba(0,0,0,0.18);
+    width: 220px;
+  }
+  .po-row { display: flex; justify-content: space-between; align-items: center; }
+  .po-label {
+    font-family: var(--mono); font-size: 8px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+  }
+  .po-time, .po-meta {
+    font-family: var(--mono); font-size: 8px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .po-name {
+    font-family: var(--serif); font-size: 15px; color: var(--ink);
+    margin-top: 4px; line-height: 1.2;
+  }
+  .po-meta { margin-top: 4px; }
+
+  .map-strip {
+    position: absolute; left: 14px; right: 14px; bottom: 36px;
+    background: var(--bg); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap: 12px; align-items: center;
+    box-shadow: 0 12px 24px -10px rgba(0,0,0,0.18);
+  }
+  .ms-num { font-family: var(--serif); font-weight: 300; font-size: 22px; color: var(--ink); line-height: 1; }
+  .ms-lbl {
+    font-family: var(--mono); font-size: 8px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 5px;
+  }
+  .ms-divider { background: var(--rule); height: 26px; width: 1px; }
+  .home-indicator {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 110px; height: 4px; background: rgba(0,0,0,0.45); border-radius: 2px; z-index: 5;
+  }
+
+  /* Sections */
+  section.section-pad { padding: 140px var(--gutter); }
+  .section-head {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px;
+    align-items: end; padding-bottom: 80px;
+  }
+  @media (max-width: 760px) { .section-head { grid-template-columns: 1fr; gap: 24px; } }
+  .h2 { font-size: clamp(42px, 5.5vw, 80px); }
+
+  /* How (donor / NGO toggle storyline) */
+  .how-flow {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  @media (max-width: 880px) { .how-flow { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .how-flow { grid-template-columns: 1fr; } }
+  .step {
+    padding: 56px 36px 64px 36px;
+    border-right: 1px solid var(--rule);
+    position: relative;
+    transition: background 600ms;
+  }
+  .step:last-child { border-right: 0; }
+  .step:hover { background: rgba(196, 98, 58, 0.04); }
+  .step-num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 14px; color: var(--accent); margin-bottom: 64px; display: block;
+  }
+  .step-actor {
+    display: inline-block;
+    font-family: var(--mono); font-size: 9px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 4px 8px; margin-bottom: 12px;
+    border: 1px solid var(--rule); color: var(--muted);
+    border-radius: 2px;
+  }
+  .step-actor.ngo { color: var(--accent); border-color: var(--accent); }
+  .step-actor.donor { color: var(--ink); border-color: var(--rule-strong); }
+  .h3 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(24px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -0.005em;
+    margin: 0 0 16px 0; color: var(--ink);
+  }
+
+  /* Two-paths block */
+  .paths {
+    margin-top: 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--rule);
+  }
+  @media (max-width: 760px) { .paths { grid-template-columns: 1fr; } }
+  .path {
+    padding: 48px 40px;
+    border-right: 1px solid var(--rule);
+  }
+  .path:last-child { border-right: 0; }
+  .path-tag {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent);
+    display: inline-block; margin-bottom: 18px;
+  }
+  .path-h {
+    font-family: var(--serif); font-weight: 400; font-size: 28px;
+    line-height: 1.1; margin: 0 0 14px 0; color: var(--ink);
+  }
+  .path-bullets { margin: 22px 0 0 0; padding: 0; list-style: none; }
+  .path-bullets li {
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: 28px 1fr;
+    gap: 8px; align-items: baseline;
+    font-size: 14px; color: var(--ink2);
+  }
+  .path-bullets li:last-child { border-bottom: 1px solid var(--rule); }
+  .path-bullets b {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    color: var(--accent); font-size: 16px;
+  }
+
+  /* Why */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 760px) { .why-grid { grid-template-columns: 1fr; } }
+  .why-item {
+    padding: 48px 40px 56px 0;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    display: grid; grid-template-columns: 76px 1fr; gap: 24px; align-items: start;
+  }
+  .why-item:nth-child(2n) { border-right: 0; padding-left: 40px; }
+  @media (max-width: 760px) {
+    .why-item, .why-item:nth-child(2n) { border-right: 0; padding-left: 0; padding-right: 0; }
+  }
+  .why-num {
+    font-family: var(--serif); font-style: italic; font-size: 36px;
+    color: var(--accent); line-height: 1;
+  }
+  .h3sm {
+    font-family: var(--serif); font-weight: 400; font-size: 26px;
+    line-height: 1.15; margin: 0 0 12px 0; color: var(--ink);
+  }
+
+  /* CTA */
+  .cta { text-align: center; padding: clamp(140px, 20vh, 220px) var(--gutter); border-top: 1px solid var(--rule); }
+  .ctah2 { font-size: clamp(72px, 11vw, 168px); margin: 24px 0 56px; line-height: 0.92; }
+  .cta-form { margin: 0 auto; text-align: left; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--rule); }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 56px;
+    padding: 56px var(--gutter);
+  }
+  @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  .foot-col h5 {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 18px 0; font-weight: 400;
+  }
+  .foot-col a { display: block; padding: 5px 0; color: var(--ink2); font-size: 14px; }
+  .foot-col a:hover { color: var(--accent); }
+  .foot-blurb {
+    font-family: var(--serif); font-style: italic; font-size: 18px;
+    color: var(--ink2); max-width: 30ch; margin: 16px 0 0 0;
+  }
+  .foot-bottom {
+    border-top: 1px solid var(--rule);
+    padding: 22px var(--gutter);
+    display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+  }
+  .foot-bottom .made { font-style: italic; font-family: var(--serif); font-size: 14px; letter-spacing: 0.02em; text-transform: none; color: var(--ink2); }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0; transform: translateY(36px);
+    transition: opacity 1100ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.delay-1 { transition-delay: 100ms; }
+  .reveal.delay-2 { transition-delay: 220ms; }
+  .reveal.delay-3 { transition-delay: 340ms; }
+  .reveal.delay-4 { transition-delay: 460ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+    h1.display .row > span { transform: none; opacity: 1; }
+    .hero-sub, .waitlist, .partners { opacity: 1; }
+  }
+
+  /* Background ghost word */
+  .ghost {
+    position: absolute;
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-size: clamp(140px, 22vw, 360px); line-height: 1;
+    color: var(--ink); opacity: 0.04;
+    pointer-events: none; user-select: none; z-index: 0;
+    letter-spacing: -0.04em;
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" id="topnav">
+  <div class="brand"><span class="dot"></span>GoodDrop</div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#why">Why</a>
+    <a href="#impact">Impact</a>
+    <a href="#join">Join</a>
+  </div>
+  <button class="nav-cta">Partner with us →</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap" data-screen-label="01 Hero">
+  <div class="ghost" style="top: 58%; left: -3vw;">देना</div>
+
+  <div>
+    <div class="hero-meta">
+      <span class="stripe"></span>
+      <span class="eyebrow">Beta · Pilot in Delhi · Spring 2026</span>
+    </div>
+
+    <h1 class="display">
+      <span class="row"><span>Needs, met.</span></span>
+      <span class="row"><span>By neighbors a <em class="it">few</em></span></span>
+      <span class="row"><span>streets <em class="it">away.</em></span></span>
+    </h1>
+
+    <p class="lead hero-sub">
+      A quiet network where vetted NGOs in Delhi post what they actually need —
+      blankets for a winter shelter, formula for a clinic, books for a Sunday class —
+      and donors fulfill them. Send something from home, or let us procure it for you.
+    </p>
+
+    <form class="waitlist" onsubmit="return joinList(event)">
+      <div class="waitlist-row">
+        <input type="email" required placeholder="your@email.com" aria-label="Email" />
+        <button type="submit"><span>Join the waitlist</span><span class="arrow"></span></button>
+      </div>
+      <div class="micro" id="formMicro">No spam. One note when we open near you. NGOs partner <a href="#join">here</a>.</div>
+    </form>
+
+    <div class="partners">
+      <span class="partner-label">— Pilot partners</span>
+      <span>Goonj</span>
+      <span>SEWA Delhi</span>
+      <span>Chetna</span>
+      <span>Salaam Baalak Trust</span>
+    </div>
+  </div>
+
+  <!-- Phone with map -->
+  <div class="phone-stage" id="heroPhone">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons">
+            <span class="bar b1"></span>
+            <span class="bar b2"></span>
+            <span class="bar b3"></span>
+            <span class="bar b4"></span>
+            <span class="batt"><span class="batt-fill"></span></span>
+          </span>
+        </div>
+        <div class="app-hdr">
+          <div>
+            <h3>Drops near you</h3>
+            <div class="sub">Delhi · this week</div>
+          </div>
+          <div class="hdr-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="11" cy="11" r="6"/>
+              <path d="M16 16 L21 21"/>
+            </svg>
+          </div>
+        </div>
+        <div class="filter-chips">
+          <span class="chip active">All</span>
+          <span class="chip">Shelters</span>
+          <span class="chip">Food</span>
+          <span class="chip">Education</span>
+          <span class="chip">Health</span>
+        </div>
+
+        <div class="map">
+          <svg viewBox="0 0 320 540" preserveAspectRatio="xMidYMid slice">
+            <rect x="0" y="0" width="320" height="540" fill="#EDE2D0"/>
+            <!-- Yamuna river arc through Delhi -->
+            <path d="M260 0 Q250 80 270 160 Q295 240 260 320 Q230 400 250 480 Q260 520 250 540 L320 540 L320 0 Z" fill="#D9C7A8"/>
+            <path d="M260 0 Q250 80 270 160 Q295 240 260 320 Q230 400 250 480 Q260 520 250 540" fill="none" stroke="#C4A475" stroke-width="1" opacity="0.4"/>
+
+            <!-- arterial roads -->
+            <g stroke="#F8F4ED" stroke-width="6" fill="none" opacity="0.95">
+              <path d="M0 100 L260 110"/>
+              <path d="M0 220 L260 230"/>
+              <path d="M0 340 L260 348"/>
+              <path d="M0 450 L260 460"/>
+              <path d="M70 0 L80 540"/>
+              <path d="M150 0 L160 540"/>
+              <path d="M210 0 L218 540"/>
+            </g>
+            <g stroke="#F8F4ED" stroke-width="2.5" fill="none" opacity="0.85">
+              <path d="M0 60 L260 70"/>
+              <path d="M0 160 L260 168"/>
+              <path d="M0 280 L260 290"/>
+              <path d="M0 395 L260 405"/>
+              <path d="M30 0 L40 540"/>
+              <path d="M110 0 L120 540"/>
+              <path d="M180 0 L188 540"/>
+            </g>
+
+            <!-- parks/blocks -->
+            <g fill="#2A1E16" opacity="0.04">
+              <rect x="40" y="120" width="60" height="80"/>
+              <rect x="120" y="60" width="56" height="46"/>
+              <rect x="170" y="180" width="38" height="80"/>
+              <rect x="80" y="280" width="62" height="56"/>
+              <rect x="40" y="410" width="60" height="34"/>
+              <rect x="180" y="360" width="32" height="80"/>
+            </g>
+            <!-- subtle district labels -->
+            <g font-family="JetBrains Mono, monospace" font-size="6" fill="#8A7867" letter-spacing="2">
+              <text x="60" y="50" opacity="0.6">CONNAUGHT</text>
+              <text x="120" y="148" opacity="0.55">DARYAGANJ</text>
+              <text x="50" y="270" opacity="0.55">SAKET</text>
+              <text x="150" y="380" opacity="0.55">NIZAMUDDIN</text>
+              <text x="40" y="500" opacity="0.55">MEHRAULI</text>
+            </g>
+
+            <!-- delivery pins -->
+            <g>
+              <!-- featured -->
+              <circle cx="105" cy="165" r="22" fill="#C4623A" opacity="0.18"/>
+              <circle cx="105" cy="165" r="9" fill="#C4623A"/>
+              <circle cx="105" cy="165" r="3" fill="#F8F4ED"/>
+              <!-- others -->
+              <g>
+                <circle cx="60" cy="90" r="11" fill="#C4623A" opacity="0.16"/>
+                <circle cx="60" cy="90" r="5" fill="#C4623A"/>
+              </g>
+              <g>
+                <circle cx="180" cy="130" r="11" fill="#C4623A" opacity="0.16"/>
+                <circle cx="180" cy="130" r="5" fill="#C4623A"/>
+              </g>
+              <g>
+                <circle cx="80" cy="240" r="11" fill="#C4623A" opacity="0.16"/>
+                <circle cx="80" cy="240" r="5" fill="#C4623A"/>
+              </g>
+              <g>
+                <circle cx="200" cy="270" r="11" fill="#C4623A" opacity="0.16"/>
+                <circle cx="200" cy="270" r="5" fill="#C4623A"/>
+              </g>
+              <g>
+                <circle cx="140" cy="320" r="11" fill="#C4623A" opacity="0.16"/>
+                <circle cx="140" cy="320" r="5" fill="#C4623A"/>
+              </g>
+              <g>
+                <circle cx="60" cy="380" r="11" fill="#C4623A" opacity="0.16"/>
+                <circle cx="60" cy="380" r="5" fill="#C4623A"/>
+              </g>
+              <g>
+                <circle cx="170" cy="430" r="11" fill="#C4623A" opacity="0.16"/>
+                <circle cx="170" cy="430" r="5" fill="#C4623A"/>
+              </g>
+              <g>
+                <circle cx="105" cy="475" r="11" fill="#C4623A" opacity="0.16"/>
+                <circle cx="105" cy="475" r="5" fill="#C4623A"/>
+              </g>
+            </g>
+
+            <!-- pulse on featured -->
+            <circle cx="105" cy="165" r="14" fill="#C4623A" opacity="0">
+              <animate attributeName="r" values="12;30;12" dur="2.8s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.32;0;0.32" dur="2.8s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+
+          <div class="pin-callout">
+            <div class="po-row">
+              <span class="po-label">Just delivered</span>
+              <span class="po-time">12 min ago</span>
+            </div>
+            <div class="po-name">40 wool blankets → Goonj, Daryaganj</div>
+            <div class="po-meta">1.2 km · funded by Rohan M.</div>
+          </div>
+
+          <div class="map-strip">
+            <div>
+              <div class="ms-num">847</div>
+              <div class="ms-lbl">Drops this<br/>month</div>
+            </div>
+            <div class="ms-divider"></div>
+            <div>
+              <div class="ms-num">52</div>
+              <div class="ms-lbl">NGOs across<br/>Delhi</div>
+            </div>
+            <div class="ms-divider"></div>
+            <div>
+              <div class="ms-num">2.4 km</div>
+              <div class="ms-lbl">Avg drop<br/>distance</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="section-pad wrap" data-screen-label="02 How it works">
+  <div class="ghost" style="top: 4%; right: -3vw;">how</div>
+  <div class="section-head reveal">
+    <div><span class="eyebrow">— How it works</span></div>
+    <div><h2 class="display h2">NGOs ask. <em class="it">Donors answer.</em><br/>The thing arrives.</h2></div>
+  </div>
+
+  <div class="how-flow">
+    <div class="step reveal delay-1">
+      <span class="step-num">i.</span>
+      <span class="step-actor ngo">NGO posts</span>
+      <h3 class="h3">A real, specific need.</h3>
+      <p class="body">"40 thermal blankets for the men's shelter at Daryaganj before Dec 15." Quantity, urgency, pickup window — written by the people who'll receive it.</p>
+    </div>
+    <div class="step reveal delay-2">
+      <span class="step-num">ii.</span>
+      <span class="step-actor donor">Donor picks</span>
+      <h3 class="h3">A need that fits.</h3>
+      <p class="body">Browse open requests by cause, neighborhood, or urgency. Read the NGO's profile, last drops, who they serve. Decide what to fulfill.</p>
+    </div>
+    <div class="step reveal delay-3">
+      <span class="step-num">iii.</span>
+      <span class="step-actor donor">Donor fulfills</span>
+      <h3 class="h3">Two ways to give.</h3>
+      <p class="body">Ship the items yourself — or let GoodDrop's procurement service buy them on your behalf, at vetted local prices, and deliver to the NGO.</p>
+    </div>
+    <div class="step reveal delay-4">
+      <span class="step-num">iv.</span>
+      <span class="step-actor ngo">NGO confirms</span>
+      <h3 class="h3">A receipt for the soul.</h3>
+      <p class="body">When it lands, you get a quiet note — what arrived, the team that received it, a sentence about what happens next. 80G tax receipt on file.</p>
+    </div>
+  </div>
+
+  <div class="paths reveal delay-2">
+    <div class="path">
+      <span class="path-tag">— Path A · Ship it yourself</span>
+      <h3 class="path-h">Send what you already have.</h3>
+      <p class="body">Coats from last winter, a working laptop, an unopened sack of dal. We give you the NGO's verified address and a courier slip — or a 2-hour pickup window from anywhere in Delhi NCR.</p>
+      <ul class="path-bullets">
+        <li><b>·</b> Free pickup inside the Ring Road</li>
+        <li><b>·</b> Photo + receipt back within 24 hrs</li>
+        <li><b>·</b> Tax-deductible (80G) on declared value</li>
+      </ul>
+    </div>
+    <div class="path">
+      <span class="path-tag">— Path B · We'll procure it</span>
+      <h3 class="path-h">Or fund the thing itself.</h3>
+      <p class="body">Don't have it on hand? Pay for the item directly. GoodDrop's procurement team sources it locally — at NGO-grade pricing — and delivers to the partner. You see every step.</p>
+      <ul class="path-bullets">
+        <li><b>·</b> Transparent pricing — no markup, ₹49 service fee</li>
+        <li><b>·</b> Photo proof at pickup, in transit, on delivery</li>
+        <li><b>·</b> 80G receipt issued on completion</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section id="why" class="section-pad wrap" data-screen-label="03 Why">
+  <div class="ghost" style="top: 8%; left: -2vw;">why</div>
+  <div class="section-head reveal">
+    <div><span class="eyebrow">— Why GoodDrop</span></div>
+    <div><h2 class="display h2">Built for <em class="it">trust,</em><br/>not transactions.</h2></div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-item reveal delay-1">
+      <span class="why-num">01</span>
+      <div>
+        <h3 class="h3sm">NGOs lead. Always.</h3>
+        <p class="body">Donors don't decide what the city needs. The 52 verified NGOs on GoodDrop do — they post the asks, set quantities, set urgency. We just route.</p>
+      </div>
+    </div>
+    <div class="why-item reveal delay-2">
+      <span class="why-num">02</span>
+      <div>
+        <h3 class="h3sm">Vetted, then watched.</h3>
+        <p class="body">Every NGO is vetted against 12A/80G status, FCRA where relevant, and an in-person audit. We re-check yearly. Bad actors are removed publicly.</p>
+      </div>
+    </div>
+    <div class="why-item reveal delay-3">
+      <span class="why-num">03</span>
+      <div>
+        <h3 class="h3sm">Hyper-local, on purpose.</h3>
+        <p class="body">Median drop distance in Delhi: 2.4 km. The blanket leaving Vasant Kunj lands on a cot in Khirki. Less freight, less landfill, more goods staying close.</p>
+      </div>
+    </div>
+    <div class="why-item reveal delay-4">
+      <span class="why-num">04</span>
+      <div>
+        <h3 class="h3sm">No hidden cuts.</h3>
+        <p class="body">Procurement at cost. ₹49 flat service fee per drop. No tipping, no "round up", no premium tier. The thing is the thing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="join" class="cta wrap" data-screen-label="04 Join">
+  <div class="ghost" style="top: 25%; left: 50%; transform: translateX(-50%);">join</div>
+  <span class="eyebrow reveal">— Pilot opens in Delhi this spring</span>
+  <h2 class="display ctah2 reveal delay-1">Pass it on.<br/><em class="it">Quietly.</em></h2>
+  <form class="waitlist cta-form reveal delay-2" onsubmit="return joinList(event)">
+    <div class="waitlist-row">
+      <input type="email" required placeholder="your@email.com" aria-label="Email" />
+      <button type="submit"><span>Reserve a spot</span><span class="arrow"></span></button>
+    </div>
+    <div class="micro">Donor waitlist · NGOs apply <a>here</a> · Press <a>here</a></div>
+  </form>
+</section>
+
+<footer data-screen-label="05 Footer">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="brand"><span class="dot"></span>GoodDrop</div>
+      <p class="foot-blurb">A quieter way to route goods to the NGOs that need them. Built in Delhi, for Delhi — first.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Donors</h5>
+      <a>How it works</a>
+      <a>Browse needs</a>
+      <a>Tax receipts (80G)</a>
+      <a>Procurement service</a>
+    </div>
+    <div class="foot-col">
+      <h5>NGOs</h5>
+      <a>Apply to partner</a>
+      <a>Vetting process</a>
+      <a>NGO dashboard</a>
+      <a>Verified NGOs (52)</a>
+    </div>
+    <div class="foot-col">
+      <h5>Co-op</h5>
+      <a>Our story</a>
+      <a>Press</a>
+      <a>Privacy</a>
+      <a>Contact</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© GoodDrop Coop · 2026 · Delhi</span>
+    <span class="made">Made on quieter streets.</span>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Nav border
+  const nav = document.getElementById('topnav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  // Subtle parallax
+  const heroPhone = document.getElementById('heroPhone');
+  function parallax() {
+    const y = window.scrollY;
+    if (heroPhone) heroPhone.style.transform = `translateY(${y * -0.05}px)`;
+  }
+  parallax();
+  window.addEventListener('scroll', parallax, { passive: true });
+
+  function joinList(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const input = form.querySelector('input');
+    const btnSpan = form.querySelector('button span:first-child');
+    const micro = form.querySelector('.micro');
+    if (!input.value) return false;
+    btnSpan.textContent = 'On the list';
+    micro.textContent = `Saved · We'll write when the Delhi pilot opens.`;
+    micro.style.color = 'var(--accent)';
+    input.value = '';
+    input.blur();
+    return false;
+  }
+</script>
+
+</body>
+</html>
